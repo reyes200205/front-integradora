@@ -1,0 +1,148 @@
+.bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: float 15s infinite ease-in-out;
+  z-index: 1;
+}
+
+.bubble-1 {
+  width: 80px;
+  height: 80px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.bubble-2 {
+  width: 60px;
+  height: 60px;
+  top: 60%;
+  left: 80%;
+  animation-delay: 2s;
+}
+
+.bubble-3 {
+  width: 100px;
+  height: 100px;
+  top: 40%;
+  left: 70%;
+  animation-delay: 4s;
+}
+
+.bubble-4 {
+  width: 40px;
+  height: 40px;
+  top: 80%;
+  left: 30%;
+  animation-delay: 6s;
+}
+
+.bubble-5 {
+  width: 120px;
+  height: 120px;
+  top: 10%;
+  left: 60%;
+  animation-delay: 8s;
+}
+
+.bubble-6 {
+  width: 70px;
+  height: 70px;
+  top: 70%;
+  left: 50%;
+  animation-delay: 10s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translateY(-30px) translateX(20px);
+    opacity: 0.6;
+  }
+  66% {
+    transform: translateY(-15px) translateX(-15px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+:host ::ng-deep .p-stepper {
+  background: transparent;
+}
+
+:host ::ng-deep .p-stepper .p-stepper-header {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+:host ::ng-deep .p-stepper .p-stepper-content {
+  padding: 0;
+}
+
+:host ::ng-deep .p-step-list {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+:host ::ng-deep .p-step {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 1rem 1.5rem;
+  min-width: 200px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+:host ::ng-deep .p-step:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+:host ::ng-deep .p-step.p-step-active {
+  background: rgba(var(--primary-500), 0.2);
+  border: 2px solid var(--primary-500);
+}
+
+:host ::ng-deep .p-step.p-step-active span {
+  color: var(--primary-500);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  :host ::ng-deep .p-step-list {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  :host ::ng-deep .p-step {
+    min-width: auto;
+  }
+  
+  .bubble {
+    display: none;
+  }
+}
